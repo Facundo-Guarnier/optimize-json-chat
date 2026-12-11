@@ -27,6 +27,14 @@ Cleans and optimizes chat history exported from Google AI Studio.
   Path ⊥ exists (other machine / external dev) → skip it, this file stands alone.
 - What this project does → `README.md` here.
 
+## Convenciones del proyecto
+
+- **Qué es:** optimiza el historial de chat exportado de AI Studio en JSON: quita cadenas de pensamiento y archivos para reducir el tamaño y deja solo lo esencial para continuar la conversación. Sin backend.
+- **UI:** Desktop-First; reutilización sobre creación (DRY); feedback al usuario (loading, toasts, errores sin fallar en silencio); separación estricta de capas.
+- Si una instrucción es ambigua o falta información crítica, preguntar antes de escribir código.
+- **Modo auditoría** (si piden una «auditoría» o «estado actual»): no modificar código; leer y reportar estrictamente lo que hay.
+- Comunicar en el chat, no con comandos de terminal (`Write-Host`, `echo`).
+
 ## Tareas → GuarNote
 
 Proyecto en GuarNote: OJC
