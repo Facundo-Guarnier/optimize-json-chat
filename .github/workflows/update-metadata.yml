@@ -4,22 +4,29 @@ on:
   push:
     branches-ignore:
       - main
+      # 🔴 `dependabot/**` ! quedar afuera. Este job tiene `contents: write` y pushea un commit;
+      # sobre una rama de Dependabot eso quema build numbers, ensucia el diff del PR y —lo grave—
+      # **Dependabot deja de rebasear una rama que modifico otro actor** ∴ el PR se congela y la
+      # actualizacion ⊥ vuelve a moverse. Medido en el repo de origen: 5 PRs frenados una semana.
+      - "dependabot/**"
     paths-ignore:
       - "package.json"
 
 jobs:
   update-metadata:
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.ref }}
 
       - name: Setup Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
 
       - name: Update package.json fields
         run: |
@@ -50,7 +57,7 @@ jobs:
           git add package.json
 
           # Hacemos commit del cambio en TU rama (usa la variable desde GITHUB_ENV)
-          # 🔴 SIN `[skip ci]` en el mensaje (medido 2026-10-11 en kuiter, PR #12 y #15). Este commit
+          # 🔴 SIN `[skip ci]` en el mensaje (medido 2026-10-11 en un repo de cliente, PR #12 y #15). Este commit
           # queda SIEMPRE como el último de `dev` ∴ es la cabeza del PR dev → main, y GitHub saltea
           # TODOS los workflows de un PR cuya cabeza dice `[skip ci]` — también los de
           # `pull_request`. El PR a producción se abría sin CI ni gitleaks. Netlify también respeta

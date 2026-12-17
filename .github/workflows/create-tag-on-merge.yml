@@ -1,32 +1,21 @@
 name: Create Tag on Main
 
+# Caller del reutilizable del hub. Solo corre si cambió package.json (lo filtra este caller:
+# el reutilizable es workflow_call y no admite `paths`).
+
 on:
   push:
     branches:
       - main
     paths:
-      - "package.json" # Solo corre si el package.json cambió (lo cual pasó en el PR)
+      - 'package.json'
+
+permissions:
+  contents: read
 
 jobs:
   tag-version:
-    runs-on: ubuntu-latest
+    uses: Facundo-Guarnier/guarnold-hub/.github/workflows/create-tag-on-merge.yml@76327aabfd4119adc933211a7fe8c1f80a2f0546 # dev 2026-10-11
+    secrets: inherit
     permissions:
-      contents: write # Permiso vital para crear tags
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Read Version from package.json
-        id: get_version
-        run: |
-          # Leemos la versión usando node
-          VERSION=$(node -p "require('./package.json').version")
-          echo "VERSION=$VERSION" >> $GITHUB_ENV
-          echo "Detectada versión: $VERSION"
-
-      - name: Create Git Tag
-        uses: mathieudutour/github-tag-action@v6.1
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          custom_tag: ${{ env.VERSION }}
-          tag_prefix: "" # Dejamos vacío para que use exactamente lo del package.json
+      contents: write # crear el tag

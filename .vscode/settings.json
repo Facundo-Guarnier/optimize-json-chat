@@ -27,6 +27,4 @@
     "tailwind.config.*": "tailwind.config.*, postcss.config.*"
   }
 
-  // [FILL PER PROJECT] Config propia del repo (SonarLint, cSpell.words, etc.) va acá.
-  // ⚠️ cSpell.words: SOLO términos de ESTE proyecto. Nunca nombres de otros clientes.
 }
