@@ -41,13 +41,13 @@ export const BrandFooter: React.FC<BrandFooterProps> = ({
   forceDark = false,
 }) => {
   // Read from environment variables with fallbacks
-  const appName = import.meta.env.VITE_APP_NAME || "Guarnold Portfolio";
+  const appName = import.meta.env.VITE_APP_NAME || "Optimizar JSON Chat AI Studio";
   const appVersion = import.meta.env.VITE_APP_VERSION || "1.0.0";
   const brandName = import.meta.env.VITE_BRAND_NAME || "Guarnold";
   const brandUrl = import.meta.env.VITE_BRAND_URL || "https://guarnold.com.ar";
   const repoUrl =
     import.meta.env.VITE_REPO_URL ||
-    "https://github.com/faguarnier/guarnold-portfolio";
+    "https://github.com/Facundo-Guarnier/optimize-json-chat";
 
   // Signature - hardcoded path (won't change)
   const brandSignature = "/assets/guarnold_firma.png";
