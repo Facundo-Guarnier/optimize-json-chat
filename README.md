@@ -81,7 +81,6 @@ optimize-json-chat/
 │   ├── cleanChat.ts      # Lógica de limpieza del JSON
 │   ├── index.css         # Tailwind + tokens de tema personalizados
 │   └── main.tsx          # Punto de entrada
-├── clean_chat.py         # Script original en Python (referencia)
 ├── index.html            # HTML shell
 ├── vite.config.ts        # Configuración de Vite + alias + env vars
 ├── tsconfig.json         # Configuración de TypeScript (strict)
