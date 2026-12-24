@@ -11,7 +11,7 @@ Herramienta web que optimiza el historial de chat exportado de Google AI Studio 
 
 - Código en `src/`: `App.tsx`, `cleanChat.ts` (la lógica de limpieza), `components/` y `context/` (tema).
 - `npm run dev` · `npm run build` · `npm run preview`. No hay linter ni tests configurados: «listo» = el build pasa.
-- `docs/lovable-tagger-setup.md`: cómo está configurado el plugin `lovable-tagger` de Vite.
+- `lovable-tagger` (plugin de Vite): la guía es `guarnold-hub/base-proyectos/docs/guides/lovable-tagger.md`. Su ejemplo usa `@vitejs/plugin-react-swc`; acá se usa con `@vitejs/plugin-react`.
 
 <!-- flujo-comun:inicio -->
 ## Flujo de trabajo común
