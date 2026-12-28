@@ -1,0 +1,48 @@
+name: CI
+
+# Lo que se prueba en el PR a `main`. Lo llama `update-metadata.yml`, siempre y entero, también con cambios solo de
+# docs: a `main` ⊥ entra nada sin esto en verde (regla del owner).
+# Hoy el repo ⊥ tiene linter ni tests: solo el build. Lo que se sume a `package.json` se agrega acá.
+# 💸 Un push a `dev` ⊥ corre NADA.
+# 🔗 guarnold-hub/base-proyectos/docs/guides/ci-minutos.md
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit a probar (el final del PR, con `main` integrado y la versión subida).
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+# Solo la corrida manual se cancela a sí misma. Llamado desde el PR, el grupo es único: ahí manda la `concurrency` de
+# `update-metadata.yml`, y `github.workflow` sería el nombre de ESE workflow ∴ se cancelarían entre sí.
+concurrency:
+  group: tests-${{ inputs.ref && github.run_id || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    # ⊥ ponerle un `if` a un job de acá: salteado contaría como aprobado. Quién los corre lo decide el que llama.
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
