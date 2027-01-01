@@ -8,7 +8,6 @@ import {
 import { cleanChatJson, type ChatData, type CleanStats } from "./cleanChat";
 import BrandFooter from "./components/BrandFooter";
 import FloatingThemeToggle from "./components/FloatingThemeToggle";
-import { useTheme } from "@/context/ThemeContext";
 
 interface ResultState {
   json: string;
@@ -16,7 +15,6 @@ interface ResultState {
 }
 
 export default function App() {
-  const { isDark } = useTheme();
   const [rawText, setRawText] = useState("");
   const [result, setResult] = useState<ResultState | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -122,7 +120,7 @@ export default function App() {
           Optimizar JSON Chat AI Studio
         </h1>
         <p
-          className={`mb-8 text-center text-sm md:text-base max-w-xl ${isDark ? "text-gray-400" : "text-gray-600"}`}
+          className="mb-8 text-center text-sm md:text-base max-w-xl text-on-surface-variant"
         >
           Elimina cadenas de pensamiento y campos innecesarios del historial de
           chat exportado de AI Studio.
@@ -140,13 +138,11 @@ export default function App() {
               className={`border-2 border-dashed rounded-xl p-10 text-center cursor-pointer transition-colors ${
                 isDragging
                   ? "border-primary bg-primary/10"
-                  : isDark
-                    ? "border-gray-600 hover:border-gray-400"
-                    : "border-gray-300 hover:border-gray-500"
+                  : "border-outline-variant hover:border-outline"
               }`}
             >
               <svg
-                className={`mx-auto mb-3 w-10 h-10 ${isDark ? "text-gray-500" : "text-gray-400"}`}
+                className="mx-auto mb-3 w-10 h-10 text-on-surface-variant"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={1.5}
@@ -159,12 +155,12 @@ export default function App() {
                 />
               </svg>
               <p
-                className={`font-medium ${isDark ? "text-gray-300" : "text-gray-700"}`}
+                className="font-medium text-on-surface"
               >
                 Arrastrá un archivo JSON aquí o hacé click para seleccionar
               </p>
               <p
-                className={`text-xs mt-1 ${isDark ? "text-gray-500" : "text-gray-400"}`}
+                className="text-xs mt-1 text-on-surface-variant"
               >
                 Solo archivos .json
               </p>
@@ -180,15 +176,15 @@ export default function App() {
             {/* Divider */}
             <div className="flex items-center gap-3">
               <div
-                className={`flex-1 h-px ${isDark ? "bg-gray-700" : "bg-gray-300"}`}
+                className="flex-1 h-px bg-outline-variant"
               />
               <span
-                className={`text-xs uppercase tracking-wider ${isDark ? "text-gray-500" : "text-gray-400"}`}
+                className="text-xs uppercase tracking-wider text-on-surface-variant"
               >
                 o pegá el JSON
               </span>
               <div
-                className={`flex-1 h-px ${isDark ? "bg-gray-700" : "bg-gray-300"}`}
+                className="flex-1 h-px bg-outline-variant"
               />
             </div>
 
@@ -198,25 +194,21 @@ export default function App() {
               onChange={(e) => setRawText(e.target.value)}
               placeholder='{"chunkedPrompt": {"chunks": [...]}}'
               rows={8}
-              className={`w-full rounded-lg p-3 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary resize-y border ${
-                isDark
-                  ? "bg-gray-900 border-gray-700 text-gray-200 placeholder-gray-600"
-                  : "bg-white border-gray-300 text-gray-800 placeholder-gray-400"
-              }`}
+              className="w-full rounded-lg p-3 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary resize-y border bg-surface-container border-outline-variant text-on-surface placeholder-on-surface-variant/60"
             />
 
             {/* Process button */}
             <button
               onClick={handleProcess}
               disabled={!rawText.trim()}
-              className="w-full py-3 rounded-lg font-semibold transition-colors bg-primary hover:opacity-90 text-white disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full py-3 rounded-lg font-semibold transition-colors bg-primary hover:opacity-90 text-on-primary disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Optimizar JSON
             </button>
 
             {/* Error */}
             {error && (
-              <div className="bg-red-500/10 border border-red-500/30 text-red-400 rounded-lg p-3 text-sm">
+              <div className="bg-error/10 border border-error/30 text-error rounded-lg p-3 text-sm">
                 {error}
               </div>
             )}
@@ -227,16 +219,12 @@ export default function App() {
         {result && (
           <div className="w-full max-w-2xl space-y-4">
             {/* Comparison table */}
-            <ComparisonTable stats={result.stats} isDark={isDark} />
+            <ComparisonTable stats={result.stats} />
 
             {/* Preview */}
             <div className="relative">
               <pre
-                className={`rounded-lg p-4 text-xs font-mono max-h-80 overflow-auto border ${
-                  isDark
-                    ? "bg-gray-900 border-gray-700 text-gray-300"
-                    : "bg-gray-50 border-gray-300 text-gray-700"
-                }`}
+                className="rounded-lg p-4 text-xs font-mono max-h-80 overflow-auto border bg-surface-container border-outline-variant text-on-surface"
               >
                 {result.json.slice(0, 5000)}
                 {result.json.length > 5000 &&
@@ -248,17 +236,13 @@ export default function App() {
             <div className="flex flex-col sm:flex-row gap-3">
               <button
                 onClick={handleDownload}
-                className="flex-1 py-3 rounded-lg font-semibold bg-primary hover:opacity-90 text-white transition-colors"
+                className="flex-1 py-3 rounded-lg font-semibold bg-primary hover:opacity-90 text-on-primary transition-colors"
               >
                 Descargar JSON
               </button>
               <button
                 onClick={handleCopy}
-                className={`flex-1 py-3 rounded-lg font-semibold transition-colors ${
-                  isDark
-                    ? "bg-gray-700 hover:bg-gray-600 text-white"
-                    : "bg-gray-200 hover:bg-gray-300 text-gray-800"
-                }`}
+                className="flex-1 py-3 rounded-lg font-semibold transition-colors bg-surface-container-highest hover:opacity-90 text-on-surface"
               >
                 {copied ? "¡Copiado!" : "Copiar al portapapeles"}
               </button>
@@ -266,11 +250,7 @@ export default function App() {
 
             <button
               onClick={handleReset}
-              className={`w-full py-2 rounded-lg text-sm transition-colors border ${
-                isDark
-                  ? "text-gray-400 hover:text-gray-200 border-gray-700 hover:border-gray-500"
-                  : "text-gray-500 hover:text-gray-700 border-gray-300 hover:border-gray-400"
-              }`}
+              className="w-full py-2 rounded-lg text-sm transition-colors border text-on-surface-variant hover:text-on-surface border-outline-variant hover:border-outline"
             >
               Procesar otro archivo
             </button>
@@ -298,19 +278,15 @@ function pct(original: number, cleaned: number): string {
 
 function RoleBadges({
   breakdown,
-  isDark,
 }: {
   breakdown: Record<string, number>;
-  isDark: boolean;
 }) {
   return (
     <div className="flex flex-wrap gap-1">
       {Object.entries(breakdown).map(([role, count]) => (
         <span
           key={role}
-          className={`px-1.5 py-0.5 rounded-full text-xs font-medium ${
-            isDark ? "bg-gray-800 text-gray-300" : "bg-gray-100 text-gray-700"
-          }`}
+          className="px-1.5 py-0.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface"
         >
           {role}: {count}
         </span>
@@ -321,16 +297,12 @@ function RoleBadges({
 
 function ComparisonTable({
   stats,
-  isDark,
 }: {
   stats: CleanStats;
-  isDark: boolean;
 }) {
-  const headerCls = `text-left text-xs font-semibold uppercase tracking-wide ${
-    isDark ? "text-gray-400" : "text-gray-500"
-  }`;
-  const cellCls = `py-2 ${isDark ? "text-gray-200" : "text-gray-800"}`;
-  const borderCls = isDark ? "border-gray-700" : "border-gray-200";
+  const headerCls = "text-left text-xs font-semibold uppercase tracking-wide text-on-surface-variant";
+  const cellCls = "py-2 text-on-surface";
+  const borderCls = "border-outline-variant";
 
   const rows: {
     label: string;
@@ -360,9 +332,7 @@ function ComparisonTable({
 
   return (
     <div
-      className={`rounded-lg border overflow-hidden ${
-        isDark ? "bg-gray-900 border-gray-700" : "bg-white border-gray-200"
-      }`}
+      className="rounded-lg border overflow-hidden bg-surface-container border-outline-variant"
     >
       <table className="w-full text-sm">
         <thead>
@@ -377,9 +347,7 @@ function ComparisonTable({
           {rows.map((row) => (
             <tr key={row.label} className={`border-b ${borderCls}`}>
               <td
-                className={`pl-4 ${cellCls} font-medium ${
-                  isDark ? "text-gray-400" : "text-gray-500"
-                }`}
+                className={`pl-4 ${cellCls} font-medium text-on-surface-variant`}
               >
                 {row.label}
               </td>
@@ -395,25 +363,17 @@ function ComparisonTable({
           {/* Roles row spanning */}
           <tr>
             <td
-              className={`pl-4 pt-2 pb-3 font-medium align-top ${
-                isDark ? "text-gray-400" : "text-gray-500"
-              }`}
+              className="pl-4 pt-2 pb-3 font-medium align-top text-on-surface-variant"
             >
               Roles
             </td>
             <td className="pt-2 pb-3 align-top">
-              <RoleBadges
-                breakdown={stats.roleBreakdownOriginal}
-                isDark={isDark}
-              />
+              <RoleBadges breakdown={stats.roleBreakdownOriginal} />
             </td>
             <td className="pt-2 pb-3 align-top">
-              <RoleBadges
-                breakdown={stats.roleBreakdownCleaned}
-                isDark={isDark}
-              />
+              <RoleBadges breakdown={stats.roleBreakdownCleaned} />
             </td>
-            <td className="pr-4 pt-2 pb-3 text-right font-semibold text-red-400 align-top">
+            <td className="pr-4 pt-2 pb-3 text-right font-semibold text-error align-top">
               {stats.removedChunks > 0
                 ? `−${stats.removedChunks} thought`
                 : "—"}

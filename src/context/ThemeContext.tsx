@@ -31,8 +31,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   // Apply dark class to <html>
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
-    document.body.style.backgroundColor = isDark ? "#030712" : "#ffffff";
-    document.body.style.color = isDark ? "#f3f4f6" : "#111827";
     localStorage.setItem("theme-dark", String(isDark));
   }, [isDark]);
 

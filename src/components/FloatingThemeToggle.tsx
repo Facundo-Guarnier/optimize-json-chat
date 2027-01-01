@@ -42,30 +42,17 @@ const FloatingThemeToggle: React.FC = () => {
     >
       {showMenu && (
         <div
-          className={`
-          p-4 rounded-2xl shadow-xl border animate-in slide-in-from-bottom-5 fade-in duration-200 mb-2
-          ${
-            isDark
-              ? "bg-neutral-900 border-neutral-800"
-              : "bg-white border-neutral-200"
-          }
-        `}
+          className="p-4 rounded-2xl shadow-xl border animate-in slide-in-from-bottom-5 fade-in duration-200 mb-2 bg-surface-container border-outline-variant"
         >
           <div className="flex items-center justify-between mb-3 gap-8">
             <span
-              className={`text-xs font-bold uppercase tracking-wider ${
-                isDark ? "text-neutral-400" : "text-neutral-500"
-              }`}
+              className="text-xs font-bold uppercase tracking-wider text-on-surface-variant"
             >
               Configuración de Tema
             </span>
             <button
               onClick={() => setShowMenu(false)}
-              className={`${
-                isDark
-                  ? "text-neutral-500 hover:text-white"
-                  : "text-neutral-400 hover:text-neutral-900"
-              }`}
+              className="text-on-surface-variant hover:text-on-surface"
             >
               <X className="w-3 h-3" />
             </button>
@@ -75,23 +62,19 @@ const FloatingThemeToggle: React.FC = () => {
             {/* Dark Mode Toggle */}
             <div className="flex items-center justify-between gap-4">
               <span
-                className={`text-sm font-medium ${
-                  isDark ? "text-neutral-300" : "text-neutral-700"
-                }`}
+                className="text-sm font-medium text-on-surface"
               >
                 Modo
               </span>
               <div
-                className={`flex p-1 rounded-lg ${
-                  isDark ? "bg-neutral-800" : "bg-neutral-100"
-                }`}
+                className="flex p-1 rounded-lg bg-surface-container-high"
               >
                 <button
                   onClick={() => isDark && toggleTheme()}
                   className={`p-1.5 rounded-md transition-all ${
                     !isDark
-                      ? "bg-white shadow-sm text-yellow-500"
-                      : "text-neutral-400 hover:text-neutral-300"
+                      ? "bg-surface shadow-sm text-primary"
+                      : "text-on-surface-variant hover:text-on-surface"
                   }`}
                   aria-label="Modo claro"
                 >
@@ -101,8 +84,8 @@ const FloatingThemeToggle: React.FC = () => {
                   onClick={() => !isDark && toggleTheme()}
                   className={`p-1.5 rounded-md transition-all ${
                     isDark
-                      ? "bg-neutral-700 shadow-sm text-white"
-                      : "text-neutral-400 hover:text-neutral-600"
+                      ? "bg-surface-container-highest shadow-sm text-on-surface"
+                      : "text-on-surface-variant hover:text-on-surface"
                   }`}
                   aria-label="Modo oscuro"
                 >
@@ -114,9 +97,7 @@ const FloatingThemeToggle: React.FC = () => {
             {/* Color Picker */}
             <div>
               <span
-                className={`text-sm font-medium block mb-2 ${
-                  isDark ? "text-neutral-300" : "text-neutral-700"
-                }`}
+                className="text-sm font-medium block mb-2 text-on-surface"
               >
                 Color de Acento
               </span>
@@ -127,10 +108,7 @@ const FloatingThemeToggle: React.FC = () => {
                     onClick={() => setSeedColor(color.hex)}
                     className={`w-6 h-6 rounded-full transition-transform hover:scale-110 ${
                       seedColor === color.hex
-                        ? "ring-2 ring-offset-2 " +
-                          (isDark
-                            ? "ring-white ring-offset-neutral-900"
-                            : "ring-neutral-900 ring-offset-white")
+                        ? "ring-2 ring-offset-2 ring-on-surface ring-offset-surface-container"
                         : ""
                     }`}
                     style={{ backgroundColor: color.hex }}
@@ -144,11 +122,7 @@ const FloatingThemeToggle: React.FC = () => {
             {/* Reset Button */}
             <button
               onClick={resetTheme}
-              className={`w-full flex items-center justify-center gap-2 py-2 px-3 text-xs font-medium rounded-lg transition-colors ${
-                isDark
-                  ? "text-neutral-400 hover:text-white hover:bg-neutral-800"
-                  : "text-neutral-500 hover:text-neutral-700 hover:bg-neutral-50"
-              }`}
+              className="w-full flex items-center justify-center gap-2 py-2 px-3 text-xs font-medium rounded-lg transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high"
             >
               <RotateCcw className="w-3 h-3" />
               Restablecer tema original
@@ -163,9 +137,7 @@ const FloatingThemeToggle: React.FC = () => {
         className={`p-4 rounded-full shadow-xl transition-all hover:scale-105 active:scale-95 ${
           showMenu
             ? "bg-primary text-on-primary"
-            : isDark
-            ? "bg-neutral-800 text-white border border-neutral-700 hover:bg-neutral-700"
-            : "bg-white text-neutral-900 border border-neutral-200 hover:bg-neutral-50"
+            : "bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest"
         }`}
         aria-label="Abrir configuración de tema"
       >
